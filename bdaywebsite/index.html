@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Momna Azhar 🌸</title>
+    <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;700&family=Pacifico&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --pink-bg: #ffdae9;
+            --dark-pink: #ff4d8d;
+            --accent-cream: rgba(255, 245, 248, 0.9);
+            --text-color: #4a4a4a;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--pink-bg);
+            overflow: hidden;
+            color: var(--text-color);
+            user-select: none;
+        }
+
+        /* --- BACKGROUND FLOWERS --- */
+        .flower-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .flower {
+            position: absolute;
+            top: -50px;
+            font-size: 28px;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to { transform: translateY(110vh) rotate(360deg); }
+        }
+
+        /* --- SCREEN ENGINE --- */
+        .screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 1.2s ease-in-out;
+            z-index: 10;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .active { opacity: 1; visibility: visible; }
+
+        /* --- SCREEN 1: BOLD COUNTDOWN --- */
+        #countdown {
+            font-size: 10rem;
+            font-family: 'Pacifico', cursive;
+            color: var(--dark-pink);
+            text-shadow: 5px 5px 0px white;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* --- IMAGES & ANIMATIONS --- */
+        .cute-img {
+            width: 280px;
+            mix-blend-mode: multiply;
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        /* --- SCREEN 3: DARK DATE --- */
+        #screen-3 { background: #000; color: #fff; }
+        .date-text { font-size: 2.5rem; animation: fadeIn 2s; }
+
+        /* --- SCREEN 4: SWIPE CAKE --- */
+        .swipe-line {
+            position: absolute;
+            top: 55%;
+            left: 0;
+            width: 0%;
+            height: 10px;
+            background: white;
+            box-shadow: 0 0 20px #fff;
+            border-radius: 10px;
+            transition: width 0.8s ease;
+        }
+
+        /* --- MINI GAME: CATCH HEARTS --- */
+        .game-heart {
+            position: absolute;
+            cursor: pointer;
+            font-size: 40px;
+            transition: transform 0.2s;
+            z-index: 50;
+        }
+
+        /* --- CARDS STACK --- */
+        .card-stack {
+            position: relative;
+            width: 340px;
+            height: 480px;
+        }
+
+        .card {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: var(--accent-cream);
+            backdrop-filter: blur(10px);
+            border: 2px solid var(--dark-pink);
+            border-radius: 25px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            box-sizing: border-box;
+            transition: all 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            cursor: pointer;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            text-align: left;
+        }
+
+        /* --- BALLOONS --- */
+        .balloon {
+            width: 60px;
+            height: 70px;
+            background: var(--dark-pink);
+            border-radius: 50%;
+            position: absolute;
+            cursor: pointer;
+            animation: floatUp 4s linear infinite;
+        }
+
+        @keyframes floatUp {
+            from { transform: translateY(100vh); }
+            to { transform: translateY(-20vh); }
+        }
+
+        .btn-action {
+            margin-top: 20px;
+            padding: 15px 35px;
+            background: var(--dark-pink);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(255, 77, 141, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="flower-container" id="flower-container"></div>
+
+    <div id="screen-1" class="screen active">
+        <div id="countdown">3</div>
+    </div>
+
+    <div id="screen-2" class="screen">
+        <img src="download (1).png" class="cute-img">
+        <h2 style="color: var(--dark-pink); font-family: 'Pacifico';">Loading your Birthday surprise...</h2>
+    </div>
+
+    <div id="screen-3" class="screen">
+        <h1 class="date-text">That my girl was born on <br><span style="color:var(--dark-pink)">30 April</span></h1>
+    </div>
+
+    <div id="screen-4" class="screen">
+        <h2 style="margin-bottom: 20px; font-family: 'Pacifico'; color: var(--dark-pink);">Swipe to cut your cake! 🎂</h2>
+        <div style="position: relative;" id="cake-area">
+            <img src="download (3).png" class="cute-img">
+            <div class="swipe-line" id="swipe-line"></div>
+        </div>
+    </div>
+
+    <div id="screen-5" class="screen">
+        <img src="download (1).png" class="cute-img">
+        <h1 style="color: var(--dark-pink); font-family: 'Pacifico';">Happy Birthday My Girl,<br>Momna Azhar!</h1>
+        <button class="btn-action" onclick="startHeartGame()">Unlock My Letters 🔓</button>
+    </div>
+
+    <div id="screen-6" class="screen">
+        <h2 style="color: var(--dark-pink);">Catch 5 Hearts to read your messages!</h2>
+        <p id="score-display">Hearts Caught: 0/5</p>
+        <div id="game-canvas" style="width:100%; height:60%; position:relative;"></div>
+    </div>
+
+    <div id="screen-7" class="screen">
+        <div class="card-stack" id="card-stack">
+            <div class="card" onclick="popCard(this)">Click every card! <br><br> Happiestttt birthdayyyy "Jawn sain"~💗🍰
+A verrrrrrrryyyyy happiiesesssttttt 22 cake murder, Miss: Pretty!!💎❤️
+Mayyy Allahtala givesss you a longest n a healthy wealthy life, mayy Allahtala fulfil your all dreams uhh wanna in your life, </div>
+            <div class="card" onclick="popCard(this)">may Allahtala fulfil your life with the happiness, "Elaahi'Ameen"✨>>>>
+Yoi are the bestest daughter, bestest girl, and a bestest bestfrnd everrrr forever, (You always sacrificed for your fam for your love ones, jus bcz for their comfort and for their happiness), I jus prayyyyy your face brings a hugest smiles on your face as always>>>🎀🩷</div>
+            <div class="card" onclick="popCard(this)">Idk what I written here bout you , (coz uh are a speechless) , words can never be likeee youuu, cuz you are a real GEM💎🫰🏻🫂
+You are the bestest human being , you are the bestest women, you are the bestest care taker, you are the bestest as always like more n more n more 👉🏻👈🏻🥹 
+I want you to reach every peak in the world, and I want to see you at the highest level as much as possible, and to be the most successful person in the world, You are among those people in the world whom Allah Almighty created from the beginning, and you will always be the first to me😔💗</div>
+            <div class="card" onclick="popCard(this)">Whenever you feel that you need a shoulder with a true heart, you can look at me without any hesitation and come to me, I'll never judge you and will always put you first, MOMNA!!🫠 , I'll always raise your standards 💗 🌷 You are my inspiration, I know we are not bestfrnds from beginning, but still I share your every sorrow and happiness.</div>
+            <div class="card" onclick="popCard(this)">I will always be with you, I have so much to say, but I don't have the courage. Let's just say that the time between us, we were not connected w each other, even if you hate me but still I jus wanna see you happiee, Myy pretty babyyyy!! ☺️💕
+I just want to see you reach the highest heights of success.✨</div>
+            <div class="card" onclick="popCard(this)">It is time to bid adieu to the last year and welcome the new one with open arms with hopes for a better tomorrow….. Have a wonderful and blessed New Year.👉🏻👈🏻, I know this is not a perfect wish buttttttt You make my life enough for the one women , and I feel you in my 💗 every day. I wish you all the best on your special day. Have a blissful birthday celebration!🫰🏻, Happy Birthday to the most amazing person to whom I love, I wish this day fill more happiness and joy in your life. As I feel when I am with you!
+I wish your day is as loving and beautiful as you are mah 💟,</div>
+            <div class="card" onclick="popCard(this)">It is time to leave all the sadness, grudges and negativities behind….. It is time to indulge in happiness and love….. It is time to celebrate yourrr newwww bdy Year 💟 Tysfm for loving me wholeheartedly. I hope all of your heart's desires come true as soon as you blow out the candles on your DAYYYY👀🌚
+You’re my 🌎, You’re everything I've no words for express. May this special day be filled with good things and endless happiness! 💝</div>
+            <div class="card" onclick="popCard(this)">You make me laugh each time we’re tg, ilysm, 🥀, butttt ahhhggggggg, you Have a wonderful birthday celebration, and don’t forget to eat plenty of cake! 😄🎀 I could never get enough of yuh.. You are irresistibly gorgeous and keep me coming back for more. Have a fantastic bdyyyyyyy~, Wishing you a happy birthday and a year full of happiness and joy.
+You have shown me that life is truly a gift. Happy Birthday SIR GEE💗👉🏻👈🏻</div>
+<div class="card" onclick="popCard(this)">YR AT THE END I JUS SAYYYY ILYSSM😭🌎🌸🤌🏻
+BUTTT DUHHHH.. 
+HAAAAPPIIIEEESSTTTTTT>>>>>
+LANNNNDIIINNNGGGGG>>>>
+DAYYYYYYYYYYYYYYY>>>>>>
+MUNHJI SAIN JAAAANNNNN!!!!!!💕💎>>>>>>></div>
+    </div>
+        <p style="margin-top:20px; font-size: 0.8rem;">Tap cards to throw them away!</p>
+        <button id="final-btn" class="btn-action" style="display:none;" onclick="nextScreen(8)">One Last Surprise 🎈</button>
+    </div>
+
+    <div id="screen-8" class="screen">
+        <h1 style="color:var(--dark-pink); font-family:'Pacifico';">Pop the balloons, Momna!</h1>
+        <div id="balloon-container" style="width:100%; height:70%; position:relative; overflow:hidden;"></div>
+    </div>
+
+    <script>
+        // 1. Falling Flowers
+        const container = document.getElementById('flower-container');
+        const flowers = ['🌸', '🌷', '🌹', '💖', '✨'];
+        for (let i = 0; i < 25; i++) {
+            let f = document.createElement('div');
+            f.className = 'flower';
+            f.innerText = flowers[Math.floor(Math.random() * flowers.length)];
+            f.style.left = Math.random() * 100 + 'vw';
+            f.style.animationDuration = (Math.random() * 5 + 4) + 's';
+            f.style.opacity = Math.random();
+            container.appendChild(f);
+        }
+
+        function nextScreen(index) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById('screen-' + index).classList.add('active');
+        }
+
+        // 2. Countdown Sequence (Slow & Sweet)
+        let count = 3;
+        const countTimer = setInterval(() => {
+            count--;
+            if (count > 0) {
+                document.getElementById('countdown').innerText = count;
+            } else {
+                clearInterval(countTimer);
+                setTimeout(() => {
+                    nextScreen(2);
+                    setTimeout(() => nextScreen(3), 4000);
+                    setTimeout(() => nextScreen(4), 8000);
+                }, 1000);
+            }
+        }, 1500);
+
+        // 3. Swipe Logic
+        let startX = 0;
+        const cakeArea = document.getElementById('cake-area');
+        cakeArea.addEventListener('mousedown', e => startX = e.clientX);
+        cakeArea.addEventListener('mouseup', e => {
+            if (Math.abs(e.clientX - startX) > 60) {
+                document.getElementById('swipe-line').style.width = "100%";
+                setTimeout(() => nextScreen(5), 1200);
+            }
+        });
+        // Mobile Touch
+        cakeArea.addEventListener('touchstart', e => startX = e.touches[0].clientX);
+        cakeArea.addEventListener('touchend', e => {
+            if (Math.abs(e.changedTouches[0].clientX - startX) > 60) {
+                document.getElementById('swipe-line').style.width = "100%";
+                setTimeout(() => nextScreen(5), 1200);
+            }
+        });
+
+        // 4. Mini Game Logic
+        let score = 0;
+        function startHeartGame() {
+            nextScreen(6);
+            const canvas = document.getElementById('game-canvas');
+            const spawn = setInterval(() => {
+                if(score >= 5) { clearInterval(spawn); return; }
+                const h = document.createElement('div');
+                h.className = 'game-heart';
+                h.innerText = '💗';
+                h.style.left = Math.random() * 80 + 10 + '%';
+                h.style.top = '100%';
+                canvas.appendChild(h);
+                
+                let pos = 100;
+                const move = setInterval(() => {
+                    pos -= 1;
+                    h.style.top = pos + '%';
+                    if(pos < -10) { clearInterval(move); h.remove(); }
+                }, 30);
+
+                h.onclick = () => {
+                    score++;
+                    document.getElementById('score-display').innerText = `Hearts Caught: ${score}/5`;
+                    h.style.transform = 'scale(2)';
+                    h.style.opacity = '0';
+                    if(score >= 5) {
+                        setTimeout(() => nextScreen(7), 1000);
+                    }
+                };
+            }, 1000);
+        }
+
+        // 5. Card Logic
+        let cardsPopped = 0;
+        function popCard(card) {
+            card.style.transform = "translate(500px, -200px) rotate(45deg)";
+            card.style.opacity = "0";
+            cardsPopped++;
+            if(cardsPopped >= 9) {
+                document.getElementById('final-btn').style.display = 'block';
+            }
+        }
+        
+        // Initial Stacking
+        const cards = document.querySelectorAll('.card');
+        cards.forEach((c, i) => {
+            c.style.zIndex = cards.length - i;
+            c.style.transform = `translateY(${i * 6}px) rotate(${i * 0.5}deg)`;
+        });
+
+        // 6. Balloon Pop Finale
+        setInterval(() => {
+            if(!document.getElementById('screen-8').classList.contains('active')) return;
+            const b = document.createElement('div');
+            b.className = 'balloon';
+            b.style.left = Math.random() * 90 + '%';
+            b.style.background = `hsl(${Math.random() * 360}, 70%, 80%)`;
+            document.getElementById('balloon-container').appendChild(b);
+            b.onclick = () => {
+                b.innerText = "I Love You!";
+                b.style.transform = "scale(2)";
+                b.style.opacity = "0";
+                setTimeout(() => b.remove(), 500);
+            };
+        }, 800);
+
+    </script>
+</body>
+</html>
